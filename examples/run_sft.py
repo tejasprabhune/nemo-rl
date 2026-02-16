@@ -11,6 +11,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+import torch
 
 import argparse
 import os
@@ -207,6 +208,7 @@ def main(is_vlm: bool = False):
         checkpointer,
         sft_save_state,
     )
+    torch.cuda.cudart().cudaProfilerStop()
 
 
 if __name__ == "__main__":
