@@ -61,6 +61,7 @@ def import_model_from_hf_name(
             "pipeline_model_parallel_size"
         ]
         model_provider.context_parallel_size = megatron_config["context_parallel_size"]
+        # model_provider.num_moe_experts = megatron_config["num_moe_experts"]
         model_provider.expert_model_parallel_size = megatron_config[
             "expert_model_parallel_size"
         ]
