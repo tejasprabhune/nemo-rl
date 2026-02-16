@@ -1,6 +1,6 @@
-defaults: ../../sft.yaml
+defaults: ./sft.yaml
 sft:
-  max_num_steps: 100
+  max_num_steps: 10
 checkpointing:
   enabled: false
 policy:
@@ -15,7 +15,7 @@ policy:
       alpha: 512
       exclude_modules: ['*out_proj*'] # Exclude all out_proj modules. When NemotronHMamba2Mixer uses cuda_kernels_forward, out_proj LoRA has no gradient.
       match_all_linear: false
-      use_triton: false
+      use_triton: true
   megatron_cfg:
     enabled: true
     env_vars: {}
@@ -23,7 +23,7 @@ policy:
     activation_checkpointing: false
     tensor_model_parallel_size: 1
     expert_tensor_parallel_size: 1
-    expert_model_parallel_size: 1
+    expert_model_parallel_size: 8
     pipeline_model_parallel_size: 1
     context_parallel_size: 1
     pipeline_dtype: ${policy.precision}
@@ -31,22 +31,22 @@ policy:
     num_layers_in_last_pipeline_stage: null
     sequence_parallel: false
     freeze_moe_router: false
-    moe_router_dtype: null
-    moe_router_load_balancing_type: "aux_loss"
+    moe_router_dtype: "fp32"
+    moe_router_load_balancing_type: "none"
     moe_router_bias_update_rate: 1e-3
     moe_permute_fusion: false
     #gives ~20% training perf speedup with sequence packing 
     apply_rope_fusion: True
     # gives ~25% training perf speedup with sequence packing and apply_rope_fusion
-    bias_activation_fusion: True
+    bias_activation_fusion: False
     defer_fp32_logits: False
     moe_per_layer_logging: False
-    moe_enable_deepep: false
-    moe_token_dispatcher_type: "allgather"
+    moe_enable_deepep: True
+    moe_token_dispatcher_type: "flex"
     moe_shared_expert_overlap: false
 
     peft:
-      enabled: false
+      enabled: true
       target_modules: []
       exclude_modules: ['*out_proj*'] # Exclude all out_proj modules. When NemotronHMamba2Mixer uses cuda_kernels_forward, out_proj LoRA has no gradient.
       dim: 256

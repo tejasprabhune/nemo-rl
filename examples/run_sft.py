@@ -197,6 +197,7 @@ def main(is_vlm: bool = False):
         master_config,
     ) = setup(config, tokenizer, dataset, val_dataset)
 
+    torch.cuda.cudart().cudaProfilerStart()
     sft_train(
         policy,
         train_dataloader,

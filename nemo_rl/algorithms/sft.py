@@ -416,11 +416,11 @@ def sft_train(
         current_epoch < max_num_epochs
         and total_steps < master_config["sft"]["max_num_steps"]
     ):
-        if total_steps == master_config["sft"]["max_num_steps"] - 1:
-            torch.cuda.cudart().cudaProfilerStart()
         print(f"\n{'=' * 25} Epoch {current_epoch + 1}/{max_num_epochs} {'=' * 25}")
 
         for batch in train_dataloader:
+            # if total_steps == master_config["sft"]["max_num_steps"] - 1:
+            #     torch.cuda.cudart().cudaProfilerStart()
             print(
                 f"\n{'=' * 25} Step {current_step + 1}/{min(len(train_dataloader), master_config['sft']['max_num_steps'])} {'=' * 25}"
             )
