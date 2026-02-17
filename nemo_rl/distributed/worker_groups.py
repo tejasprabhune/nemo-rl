@@ -165,8 +165,23 @@ class RayWorkerBuilder:
                 A Ray actor reference to the created worker
             """
             # Set up worker arguments and resources
+            # module_name, class_name = self.ray_actor_class_fqn.rsplit(".", 1)
+            # module = importlib.import_module(module_name)
+
+            # Set up worker arguments and resources
+            # Temporarily expose a GPU so that modules with import-time CUDA
+            # checks (e.g. fla/utils.py) don't fall back to CPU kernels.
+            _prev_cvd = os.environ.get("CUDA_VISIBLE_DEVICES")
+            if _prev_cvd is not None and _prev_cvd.strip() == "":
+                os.environ["CUDA_VISIBLE_DEVICES"] = "0"
+
             module_name, class_name = self.ray_actor_class_fqn.rsplit(".", 1)
             module = importlib.import_module(module_name)
+
+            if _prev_cvd is not None and _prev_cvd.strip() == "":
+                os.environ["CUDA_VISIBLE_DEVICES"] = _prev_cvd
+
+                
             worker_class = getattr(module, class_name)
             worker_kwargs = dict(self.init_kwargs)
             default_options = getattr(worker_class, "_default_options", {})
